@@ -11,19 +11,19 @@
 
 ## 1. Project Status
 
-| Item | Status |
-|---|---|
-| Project concept | Documented |
-| Requirements | Draft prepared |
-| Architecture | Draft prepared |
-| Design system | Draft prepared |
-| Technical decisions | Recorded |
-| Development roadmap | Prepared |
-| Content guide | Prepared |
-| Repository implementation | Not started |
-| Automated tests | Not configured |
-| CI/CD | Not configured |
-| Deployment | Not configured |
+| Item                      | Status         |
+| ------------------------- | -------------- |
+| Project concept           | Documented     |
+| Requirements              | Draft prepared |
+| Architecture              | Draft prepared |
+| Design system             | Draft prepared |
+| Technical decisions       | Recorded       |
+| Development roadmap       | Prepared       |
+| Content guide             | Prepared       |
+| Repository implementation | Not started    |
+| Automated tests           | Not configured |
+| CI/CD                     | Not configured |
+| Deployment                | Not configured |
 
 **Important:** Documentation preparation does not count as implementation completion. No feature, test, deployment or acceptance criterion is marked complete without evidence.
 
@@ -31,17 +31,17 @@
 
 ## 2. Phase Overview
 
-| Phase | Name | Status | Completion |
-|---|---|---|---:|
-| 0 | Tooling and foundation | Not started | 0% |
-| 1 | Design system | Not started | 0% |
-| 2 | Window manager core | Not started | 0% |
-| 3 | Shell and routing | Not started | 0% |
-| 4 | Mobile presenter | Not started | 0% |
-| 5 | Content-driven apps | Blocked | 0% |
-| 6 | Terminal | Not started | 0% |
-| 7 | Arcade | Blocked | 0% |
-| 8 | Hardening and launch | Not started | 0% |
+| Phase | Name                   | Status      | Completion |
+| ----- | ---------------------- | ----------- | ---------: |
+| 0     | Tooling and foundation | Not started |         0% |
+| 1     | Design system          | Not started |         0% |
+| 2     | Window manager core    | Not started |         0% |
+| 3     | Shell and routing      | Not started |         0% |
+| 4     | Mobile presenter       | Not started |         0% |
+| 5     | Content-driven apps    | Blocked     |         0% |
+| 6     | Terminal               | Not started |         0% |
+| 7     | Arcade                 | Blocked     |         0% |
+| 8     | Hardening and launch   | Not started |         0% |
 
 Percentages are based on verified task completion, not time spent or code volume.
 
@@ -454,29 +454,29 @@ The `sudo` command always refuses execution.
 
 Decisions are maintained in `docs/DECISIONS.md`.
 
-| Decision | Description | Current status |
-|---|---|---|
-| D-001 | Static SPA, no backend | Accepted |
-| D-002 | Four-layer architecture | Accepted |
-| D-003 | Lazy-loaded application registry | Accepted |
-| D-004 | Vercel free-tier hosting | Accepted |
-| D-005 | Hash routing and single source of truth | Accepted |
-| D-006 | Custom Pointer Events for drag/resize | Accepted |
-| D-007 | Zustand focused stores | Accepted |
-| D-008 | Dedicated mobile presenter | Accepted |
-| D-009 | Safe simulated terminal | Accepted |
-| D-010 | Contact through links only | Accepted |
-| D-011 | No 3D until core is stable | Accepted |
-| D-012 | CRT/SOC visual direction | Direction accepted; colors proposed |
-| D-013 | Typed content and no invented facts | Accepted |
-| D-014 | WCAG 2.2 AA target | Accepted |
-| D-015 | Tailwind CSS v4 | Accepted |
-| D-016 | Minimal dependency policy | Accepted |
-| D-017 | TypeScript 6 and ESLint 9 pins | Proposed |
-| D-018 | Exact-pinned dependencies and lockfile | Proposed |
-| D-019 | Axe-based tests deferred | Proposed |
-| D-020 | Verify Motion and Lucide APIs | Proposed |
-| D-021 | Node.js 22 LTS | Proposed |
+| Decision | Description                             | Current status                      |
+| -------- | --------------------------------------- | ----------------------------------- |
+| D-001    | Static SPA, no backend                  | Accepted                            |
+| D-002    | Four-layer architecture                 | Accepted                            |
+| D-003    | Lazy-loaded application registry        | Accepted                            |
+| D-004    | Vercel free-tier hosting                | Accepted                            |
+| D-005    | Hash routing and single source of truth | Accepted                            |
+| D-006    | Custom Pointer Events for drag/resize   | Accepted                            |
+| D-007    | Zustand focused stores                  | Accepted                            |
+| D-008    | Dedicated mobile presenter              | Accepted                            |
+| D-009    | Safe simulated terminal                 | Accepted                            |
+| D-010    | Contact through links only              | Accepted                            |
+| D-011    | No 3D until core is stable              | Accepted                            |
+| D-012    | CRT/SOC visual direction                | Direction accepted; colors proposed |
+| D-013    | Typed content and no invented facts     | Accepted                            |
+| D-014    | WCAG 2.2 AA target                      | Accepted                            |
+| D-015    | Tailwind CSS v4                         | Accepted                            |
+| D-016    | Minimal dependency policy               | Accepted                            |
+| D-017    | TypeScript 6 and ESLint 9 pins          | Proposed                            |
+| D-018    | Exact-pinned dependencies and lockfile  | Proposed                            |
+| D-019    | Axe-based tests deferred                | Proposed                            |
+| D-020    | Verify Motion and Lucide APIs           | Proposed                            |
+| D-021    | Node.js 22 LTS                          | Proposed                            |
 
 New decisions must be appended to `DECISIONS.md`. Existing decisions must not be silently rewritten.
 
@@ -484,16 +484,16 @@ New decisions must be appended to `DECISIONS.md`. Existing decisions must not be
 
 # 5. Open Questions and Blockers
 
-| ID | Question | Required by | Status |
-|---|---|---|---|
-| OQ-1 | Which arcade games should be included? | Phase 7 | Open |
-| OQ-2 | Final public email, LinkedIn, GitHub and CV files | Phase 5 | Open |
-| OQ-3 | Verified identity, project, education and skills content | Phase 5 | Open |
-| OQ-4 | English only or English/French? | Phase 0 | Open |
-| OQ-5 | Is amber acceptable for errors and destructive states? | Phase 1 | Open |
-| OQ-6 | Approve final palette hex values | Phase 1 | Open |
-| OQ-7 | Custom domain or default Vercel domain? | Phase 8 | Open |
-| OQ-8 | Confirm no analytics in v1 | Phase 8 | Open |
+| ID   | Question                                                 | Required by | Status |
+| ---- | -------------------------------------------------------- | ----------- | ------ |
+| OQ-1 | Which arcade games should be included?                   | Phase 7     | Open   |
+| OQ-2 | Final public email, LinkedIn, GitHub and CV files        | Phase 5     | Open   |
+| OQ-3 | Verified identity, project, education and skills content | Phase 5     | Open   |
+| OQ-4 | English only or English/French?                          | Phase 0     | Open   |
+| OQ-5 | Is amber acceptable for errors and destructive states?   | Phase 1     | Open   |
+| OQ-6 | Approve final palette hex values                         | Phase 1     | Open   |
+| OQ-7 | Custom domain or default Vercel domain?                  | Phase 8     | Open   |
+| OQ-8 | Confirm no analytics in v1                               | Phase 8     | Open   |
 
 Additional technical checks:
 
@@ -511,16 +511,16 @@ Tests are recorded only after actual execution.
 
 ## Initial baseline
 
-| Check | Result | Evidence |
-|---|---|---|
+| Check                | Result  | Evidence      |
+| -------------------- | ------- | ------------- |
 | TypeScript typecheck | Not run | Not available |
-| ESLint | Not run | Not available |
-| Prettier | Not run | Not available |
-| Vitest | Not run | Not available |
-| Production build | Not run | Not available |
-| npm audit | Not run | Not available |
-| Vercel deployment | Not run | Not available |
-| CSP verification | Not run | Not available |
+| ESLint               | Not run | Not available |
+| Prettier             | Not run | Not available |
+| Vitest               | Not run | Not available |
+| Production build     | Not run | Not available |
+| npm audit            | Not run | Not available |
+| Vercel deployment    | Not run | Not available |
+| CSP verification     | Not run | Not available |
 
 No test results are currently claimed as passing.
 
@@ -557,16 +557,16 @@ Next action:
 
 # 7. Change Log
 
-| Date | Change | Status |
-|---|---|---|
+| Date       | Change                                  | Status     |
+| ---------- | --------------------------------------- | ---------- |
 | 2026-11-30 | Initial project specifications prepared | Documented |
-| 2026-11-30 | Architecture documentation added | Documented |
-| 2026-11-30 | Requirements documentation added | Documented |
-| 2026-11-30 | Design system documentation added | Documented |
-| 2026-11-30 | Development roadmap added | Documented |
-| 2026-11-30 | Content guide added | Documented |
-| 2026-11-30 | Decision log added | Documented |
-| 2026-11-30 | README and progress tracking prepared | Documented |
+| 2026-11-30 | Architecture documentation added        | Documented |
+| 2026-11-30 | Requirements documentation added        | Documented |
+| 2026-11-30 | Design system documentation added       | Documented |
+| 2026-11-30 | Development roadmap added               | Documented |
+| 2026-11-30 | Content guide added                     | Documented |
+| 2026-11-30 | Decision log added                      | Documented |
+| 2026-11-30 | README and progress tracking prepared   | Documented |
 
 ---
 

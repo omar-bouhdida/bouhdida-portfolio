@@ -7,16 +7,16 @@
 
 OMAR.OS is a **static single-page application**. There is no backend, no server-side rendering, and no router library. It is built with Vite and deployed to the Vercel free tier as static files.
 
-| Concern | Choice |
-|---|---|
-| UI | React + TypeScript (strict) |
-| Build | Vite |
-| Styling | Tailwind CSS v4 (CSS-first config) over CSS-variable design tokens |
-| Animation | Motion (`motion/react`), open/close/minimize transitions only |
-| State | Zustand (small, focused stores) |
-| Icons | Lucide |
-| Tests | Vitest, Testing Library, jsdom |
-| Hosting | Vercel (free tier), static output |
+| Concern   | Choice                                                             |
+| --------- | ------------------------------------------------------------------ |
+| UI        | React + TypeScript (strict)                                        |
+| Build     | Vite                                                               |
+| Styling   | Tailwind CSS v4 (CSS-first config) over CSS-variable design tokens |
+| Animation | Motion (`motion/react`), open/close/minimize transitions only      |
+| State     | Zustand (small, focused stores)                                    |
+| Icons     | Lucide                                                             |
+| Tests     | Vitest, Testing Library, jsdom                                     |
+| Hosting   | Vercel (free tier), static output                                  |
 
 ## 2. Layering
 
@@ -101,24 +101,23 @@ Each app exports a manifest. The registry is the only place that lists apps.
 
 ```ts
 type AppId =
-  | 'identity' | 'projects' | 'education'
-  | 'skills'   | 'terminal' | 'arcade' | 'contact';
+  'identity' | 'projects' | 'education' | 'skills' | 'terminal' | 'arcade' | 'contact'
 
 interface AppManifest {
-  id: AppId;
-  title: string;                       // e.g. "Identity.exe"
-  icon: LucideIcon;
-  component: LazyExoticComponent<ComponentType<AppProps>>;
-  defaultSize: { w: number; h: number };
-  minSize: { w: number; h: number };
-  singleInstance: true;                // all seven apps in v1
+  id: AppId
+  title: string // e.g. "Identity.exe"
+  icon: LucideIcon
+  component: LazyExoticComponent<ComponentType<AppProps>>
+  defaultSize: { w: number; h: number }
+  minSize: { w: number; h: number }
+  singleInstance: true // all seven apps in v1
 }
 
 interface AppProps {
-  windowId: WindowId;
+  windowId: WindowId
   /** Optional sub-route, e.g. a project slug. Owned by windowStore (see §6). */
-  param?: string;
-  setParam: (next: string | undefined) => void;
+  param?: string
+  setParam: (next: string | undefined) => void
 }
 ```
 
@@ -129,28 +128,28 @@ Adding an app means one folder plus one registry entry. Each app is a separate V
 ### State shape
 
 ```ts
-type WindowStatus = 'normal' | 'minimized' | 'maximized';
+type WindowStatus = 'normal' | 'minimized' | 'maximized'
 
 interface WindowState {
-  appId: AppId;
-  rect: Rect;                // { x, y, w, h }, desktop coordinates
-  restoreRect: Rect | null;  // set while maximized
-  status: WindowStatus;
-  param?: string;            // app sub-route, mirrored to the hash
+  appId: AppId
+  rect: Rect // { x, y, w, h }, desktop coordinates
+  restoreRect: Rect | null // set while maximized
+  status: WindowStatus
+  param?: string // app sub-route, mirrored to the hash
 }
 
 interface WindowStore {
-  windows: Record<WindowId, WindowState>;
-  order: WindowId[];         // back → front; array position IS the z-order
+  windows: Record<WindowId, WindowState>
+  order: WindowId[] // back → front; array position IS the z-order
   // actions
-  open(appId: AppId, param?: string): void;   // open or focus (single instance)
-  close(id: WindowId): void;
-  focus(id: WindowId): void;
-  minimize(id: WindowId): void;
-  toggleMaximize(id: WindowId): void;
-  move(id: WindowId, rect: Rect): void;
-  resize(id: WindowId, rect: Rect): void;
-  setParam(id: WindowId, param?: string): void;
+  open(appId: AppId, param?: string): void // open or focus (single instance)
+  close(id: WindowId): void
+  focus(id: WindowId): void
+  minimize(id: WindowId): void
+  toggleMaximize(id: WindowId): void
+  move(id: WindowId, rect: Rect): void
+  resize(id: WindowId, rect: Rect): void
+  setParam(id: WindowId, param?: string): void
 }
 ```
 
@@ -213,13 +212,13 @@ There are no z-index counters. Rendering order follows `order`.
 
 ## 8. State management
 
-| Concern | Where | Persisted |
-|---|---|---|
-| Windows, focus, z-order, param | `windowStore` | No |
-| Boot state, selected icon, start menu | `desktopStore` | Boot-seen flag (`sessionStorage`) |
-| CRT toggle, sound, motion override, theme variant | `settingsStore` | `localStorage`, versioned, validated on read |
-| Terminal history, cwd | Terminal-local reducer | No |
-| Game state | Local to each game | High scores only (optional, `localStorage`) |
+| Concern                                           | Where                  | Persisted                                    |
+| ------------------------------------------------- | ---------------------- | -------------------------------------------- |
+| Windows, focus, z-order, param                    | `windowStore`          | No                                           |
+| Boot state, selected icon, start menu             | `desktopStore`         | Boot-seen flag (`sessionStorage`)            |
+| CRT toggle, sound, motion override, theme variant | `settingsStore`        | `localStorage`, versioned, validated on read |
+| Terminal history, cwd                             | Terminal-local reducer | No                                           |
+| Game state                                        | Local to each game     | High scores only (optional, `localStorage`)  |
 
 Rules:
 

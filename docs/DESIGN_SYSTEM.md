@@ -17,19 +17,19 @@ Palette: midnight navy, charcoal, electric cyan, phosphor green, restrained ambe
 
 ### 2.1 Provisional tokens
 
-| Token | Hex | Role |
-|---|---|---|
-| `--bg-base` | `#0A1020` | Midnight navy, desktop background |
-| `--surface` | `#121A2E` | Window and panel background |
-| `--surface-raised` | `#1B2234` | Charcoal-navy, title bars, menus, hover |
-| `--border-subtle` | `#2A3450` | Decorative separators (no contrast requirement) |
+| Token              | Hex       | Role                                                             |
+| ------------------ | --------- | ---------------------------------------------------------------- |
+| `--bg-base`        | `#0A1020` | Midnight navy, desktop background                                |
+| `--surface`        | `#121A2E` | Window and panel background                                      |
+| `--surface-raised` | `#1B2234` | Charcoal-navy, title bars, menus, hover                          |
+| `--border-subtle`  | `#2A3450` | Decorative separators (no contrast requirement)                  |
 | `--border-control` | `#617397` | Borders of interactive controls and focus-adjacent edges (≥ 3:1) |
-| `--text` | `#D8E3F2` | Primary text |
-| `--text-muted` | `#8EA0BC` | Secondary text |
-| `--accent` | `#00E5FF` | Electric cyan, primary accent, links, focus ring, selection |
-| `--success` | `#3DFF8B` | Phosphor green, terminal output, "online/ok" status |
-| `--warning` | `#FFB020` | Restrained amber, warnings, errors (with icon + text), sparingly |
-| `--on-accent` | `#0A1020` | Text placed on solid accent/success/warning fills |
+| `--text`           | `#D8E3F2` | Primary text                                                     |
+| `--text-muted`     | `#8EA0BC` | Secondary text                                                   |
+| `--accent`         | `#00E5FF` | Electric cyan, primary accent, links, focus ring, selection      |
+| `--success`        | `#3DFF8B` | Phosphor green, terminal output, "online/ok" status              |
+| `--warning`        | `#FFB020` | Restrained amber, warnings, errors (with icon + text), sparingly |
+| `--on-accent`      | `#0A1020` | Text placed on solid accent/success/warning fills                |
 
 Usage rules:
 
@@ -42,15 +42,15 @@ Usage rules:
 
 Ratios computed with the WCAG relative-luminance formula for the provisional values.
 
-| Foreground | on `--bg-base` | on `--surface` | on `--surface-raised` | Requirement |
-|---|---|---|---|---|
-| `--text` | 14.61 | 13.35 | 12.22 | ≥ 4.5 ✅ |
-| `--text-muted` | 7.13 | 6.52 | 5.97 | ≥ 4.5 ✅ |
-| `--accent` | 12.32 | 11.26 | 10.30 | ≥ 4.5 ✅ |
-| `--success` | 14.33 | 13.09 | 11.98 | ≥ 4.5 ✅ |
-| `--warning` | 10.36 | 9.47 | 8.67 | ≥ 4.5 ✅ |
-| `--border-control` | 3.98 | 3.63 | 3.33 | ≥ 3.0 ✅ |
-| `--on-accent` on cyan / green / amber | 12.32 / 14.33 / 10.36 | n/a | n/a | ≥ 4.5 ✅ |
+| Foreground                            | on `--bg-base`        | on `--surface` | on `--surface-raised` | Requirement |
+| ------------------------------------- | --------------------- | -------------- | --------------------- | ----------- |
+| `--text`                              | 14.61                 | 13.35          | 12.22                 | ≥ 4.5 ✅    |
+| `--text-muted`                        | 7.13                  | 6.52           | 5.97                  | ≥ 4.5 ✅    |
+| `--accent`                            | 12.32                 | 11.26          | 10.30                 | ≥ 4.5 ✅    |
+| `--success`                           | 14.33                 | 13.09          | 11.98                 | ≥ 4.5 ✅    |
+| `--warning`                           | 10.36                 | 9.47           | 8.67                  | ≥ 4.5 ✅    |
+| `--border-control`                    | 3.98                  | 3.63           | 3.33                  | ≥ 3.0 ✅    |
+| `--on-accent` on cyan / green / amber | 12.32 / 14.33 / 10.36 | n/a            | n/a                   | ≥ 4.5 ✅    |
 
 `--border-subtle` is decorative only. It is **not** used to delimit an interactive control. These numbers are re-verified whenever a token changes, and a unit test for token pairs is added in Phase 1.
 
@@ -77,12 +77,12 @@ Tokens are semantic, so variants (e.g. amber phosphor) are a token swap, not a r
 
 Motion (the library) is used for window open, close, and minimize only.
 
-| Transition | Duration | Notes |
-|---|---|---|
-| Window open | 160 ms | scale 0.98 → 1, opacity 0 → 1 |
-| Window close | 120 ms | reverse |
-| Minimize | 180 ms | to taskbar button position |
-| Boot lines | typed, ~1.5–2.5 s total | always skippable |
+| Transition   | Duration                | Notes                         |
+| ------------ | ----------------------- | ----------------------------- |
+| Window open  | 160 ms                  | scale 0.98 → 1, opacity 0 → 1 |
+| Window close | 120 ms                  | reverse                       |
+| Minimize     | 180 ms                  | to taskbar button position    |
+| Boot lines   | typed, ~1.5–2.5 s total | always skippable              |
 
 - Under reduced motion (OS setting or user override): all of the above become instant, boot text appears without typing, and CRT flicker is off.
 - No parallax, no looping decorative animation except the optional CRT flicker/cursor blink, both disabled under reduced motion.
@@ -102,19 +102,19 @@ Rules: maximum combined overlay opacity is capped so body text still meets contr
 
 Built in-house; no component library.
 
-| Component | Notes |
-|---|---|
+| Component              | Notes                                                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | `Button`, `IconButton` | Variants: primary (cyan), secondary, ghost. `IconButton` requires an accessible label. Min touch target 44 px on mobile. |
-| `Panel` | Titled container with `--surface`, optional header actions. |
-| `Badge` / `StatusChip` | Always icon + label. Tones: neutral, accent, success, warning. |
-| `Tabs` | Roving tabindex, arrow-key navigation, `role="tablist"`. |
-| `ProgressBar` | Determinate/indeterminate, with accessible name and value. |
-| `Kbd` | Keyboard hint display. |
-| `Tooltip` | Opens on focus and hover; never the only place for essential info. |
-| `Dialog` | Focus trap, `Esc` to close, restores focus. |
-| `Link` | Applies the URL policy; external-link icon plus screen-reader text. |
-| `EmptyState` | Used wherever content arrays are empty (CR-2). |
-| `Skeleton` | Loading state for lazy app chunks. |
+| `Panel`                | Titled container with `--surface`, optional header actions.                                                              |
+| `Badge` / `StatusChip` | Always icon + label. Tones: neutral, accent, success, warning.                                                           |
+| `Tabs`                 | Roving tabindex, arrow-key navigation, `role="tablist"`.                                                                 |
+| `ProgressBar`          | Determinate/indeterminate, with accessible name and value.                                                               |
+| `Kbd`                  | Keyboard hint display.                                                                                                   |
+| `Tooltip`              | Opens on focus and hover; never the only place for essential info.                                                       |
+| `Dialog`               | Focus trap, `Esc` to close, restores focus.                                                                              |
+| `Link`                 | Applies the URL policy; external-link icon plus screen-reader text.                                                      |
+| `EmptyState`           | Used wherever content arrays are empty (CR-2).                                                                           |
+| `Skeleton`             | Loading state for lazy app chunks.                                                                                       |
 
 Each primitive ships with: states (default, hover, focus-visible, active, disabled), a unit test for keyboard and ARIA behavior, and an entry on the Phase 1 preview page.
 

@@ -21,82 +21,82 @@ These are proposals for the Phase 5.1 types. Field lists are minimal. A field is
 
 ```ts
 export type ExternalLink = {
-  label: string;
-  href: string;      // https: or mailto: only
-};
+  label: string
+  href: string // https: or mailto: only
+}
 ```
 
 ### `content/identity.ts`
 
 ```ts
 export type Identity = {
-  name: string;
-  headline?: string;       // supplied by Omar
-  summary?: string;        // supplied by Omar
-  location?: string;       // only if Omar wants it public
-  details?: { label: string; value: string }[];
-};
-export const identity: Identity | null = null;
+  name: string
+  headline?: string // supplied by Omar
+  summary?: string // supplied by Omar
+  location?: string // only if Omar wants it public
+  details?: { label: string; value: string }[]
+}
+export const identity: Identity | null = null
 ```
 
 ### `content/projects.ts`
 
 ```ts
 export type Project = {
-  id: string;                 // unique, slug: ^[a-z0-9-]{1,64}$ (used as hash param)
-  title: string;
-  summary: string;
-  stack?: string[];           // only technologies Omar confirms
-  links?: ExternalLink[];
-  status?: string;            // free text supplied by Omar; no enum invented
-  period?: string;            // as supplied
-  highlights?: string[];      // only facts Omar confirms
-};
-export const projects: Project[] = [];
+  id: string // unique, slug: ^[a-z0-9-]{1,64}$ (used as hash param)
+  title: string
+  summary: string
+  stack?: string[] // only technologies Omar confirms
+  links?: ExternalLink[]
+  status?: string // free text supplied by Omar; no enum invented
+  period?: string // as supplied
+  highlights?: string[] // only facts Omar confirms
+}
+export const projects: Project[] = []
 ```
 
 ### `content/education.ts`
 
 ```ts
 export type EducationEntry = {
-  id: string;
-  institution: string;
-  program?: string;
-  period?: string;           // as supplied
-  notes?: string[];
-};
+  id: string
+  institution: string
+  program?: string
+  period?: string // as supplied
+  notes?: string[]
+}
 export type Certification = {
-  id: string;
-  name: string;
-  issuer?: string;
-  date?: string;
-  credentialUrl?: string;    // verifiable link if Omar has one
-};
-export const education: EducationEntry[] = [];
-export const certifications: Certification[] = [];   // stays empty unless Omar supplies real ones
+  id: string
+  name: string
+  issuer?: string
+  date?: string
+  credentialUrl?: string // verifiable link if Omar has one
+}
+export const education: EducationEntry[] = []
+export const certifications: Certification[] = [] // stays empty unless Omar supplies real ones
 ```
 
 ### `content/skills.ts`
 
 ```ts
 export type SkillCategory = {
-  id: string;
-  label: string;
-  skills: { name: string; note?: string }[];   // no levels/percentages unless Omar supplies them
-};
-export const skillCategories: SkillCategory[] = [];
+  id: string
+  label: string
+  skills: { name: string; note?: string }[] // no levels/percentages unless Omar supplies them
+}
+export const skillCategories: SkillCategory[] = []
 ```
 
 ### `content/contact.ts`
 
 ```ts
 export type ContactInfo = {
-  email?: string;             // address Omar approves for public display
-  linkedin?: ExternalLink;
-  github?: ExternalLink;
-  cv?: { label: string; href: string; language?: string }[];   // files in /public
-};
-export const contact: ContactInfo | null = null;
+  email?: string // address Omar approves for public display
+  linkedin?: ExternalLink
+  github?: ExternalLink
+  cv?: { label: string; href: string; language?: string }[] // files in /public
+}
+export const contact: ContactInfo | null = null
 ```
 
 The terminal's virtual filesystem is generated from these modules. There is no separate terminal content file.
@@ -106,12 +106,14 @@ The terminal's virtual filesystem is generated from these modules. There is no s
 Provide as plain text or markdown. Anything left out stays out.
 
 **Identity**
+
 - [ ] Display name as it should appear
 - [ ] One-line headline
 - [ ] Short summary paragraph(s)
 - [ ] Anything else you want public (location, languages, etc.)
 
 **Projects** (per project)
+
 - [ ] Title and one-paragraph summary
 - [ ] Technologies actually used
 - [ ] Repository / demo / write-up links
@@ -119,19 +121,23 @@ Provide as plain text or markdown. Anything left out stays out.
 - [ ] Highlights you can stand behind (no unverifiable claims)
 
 **Education**
+
 - [ ] Institution, program, period
 - [ ] Certifications that exist, with issuer, date, and a verification link if available
 
 **Skills**
+
 - [ ] Categories and the skills in each
 - [ ] Whether to show levels (and if so, a scale you define)
 
 **Contact**
+
 - [ ] Public email address
 - [ ] LinkedIn and GitHub URLs
 - [ ] CV PDF file(s) and language(s)
 
 **Site-level**
+
 - [ ] Language(s): English only, or English/French
 - [ ] Page title and description for sharing
 
