@@ -1,4 +1,4 @@
-# OMAR.OS — Decision Log
+# BOUHDIDA — Decision Log
 
 > Lightweight ADRs. Append new entries; never rewrite history. To change a decision, add a new entry that supersedes the old one.
 > Statuses: **Accepted** (approved by Omar), **Proposed** (needs approval), **Superseded**.
@@ -133,3 +133,31 @@
 **Status:** Proposed
 **Decision:** Pin Node 22 via `.nvmrc` and `package.json#engines`. Set the same version in Vercel project settings.
 **Why:** Vite 8 and Vitest 5 require a modern Node; a pinned version keeps local, CI, and Vercel builds aligned.
+
+## D-022 — Portfolio-only `neofetch` command
+
+**Status:** Accepted (requested for the terminal UX milestone)
+**Decision:** Add `neofetch` to the terminal's fixed command allowlist. It displays a static OMAR.OS ASCII mark, identity data from `src/content/identity.ts`, and verified application facts only.
+**Why:** Provides a recognizable terminal profile without implying real SSH access or exposing host details.
+**Consequence:** The command performs no operating-system inspection, shell execution, or network access.
+
+## D-023 — BOUHDIDA public brand and digital-rain canvas
+
+**Status:** Accepted (requested for the workstation redesign)
+**Decision:** Use BOUHDIDA as the public-facing product brand. Permit one standalone Canvas effect, `src/os/effects/DigitalRain.tsx`, behind the existing interface; all other CRT overlays remain CSS-only.
+**Why:** The animated data-rain backdrop is a requested signature visual for the cybersecurity workstation.
+**Consequence:** The effect is decorative only, captures no pointer input, pauses for reduced motion and hidden documents, and performs no system or network access.
+
+## D-024 — Cybersecurity-focused public portfolio scope
+
+**Status:** Accepted (requested for the current portfolio content update)
+**Decision:** The public registry contains Identity, Education, Experience, Projects, Skills, Career, Terminal and Contact. Certifications, languages, student activities and Labs are excluded from the public interface until separately approved.
+**Why:** Keeps the published portfolio focused on cybersecurity, cloud computing, DevSecOps and infrastructure automation, and avoids surfacing information outside the current verified content scope.
+**Consequence:** Additions or scope changes must be reflected in the registry and centralized content modules; proposed work must remain clearly distinguished from implemented work.
+
+## D-025 — GitHub Pages deployment with a custom domain
+
+**Status:** Accepted (requested for the production deployment)
+**Decision:** Deploy the static Vite build to GitHub Pages through the official GitHub Actions Pages actions. Use `master` as the push trigger, Node.js 22, least-privilege job permissions, and `public/CNAME` for `bouhdida.me`.
+**Why:** Uses the requested hosting and automation without introducing a backend or third-party deployment service.
+**Consequence:** This supersedes D-004's Vercel hosting decision. The repository Pages source and domain DNS/HTTPS configuration must be verified separately; no deployment is considered live until Actions succeeds and HTTPS is valid.

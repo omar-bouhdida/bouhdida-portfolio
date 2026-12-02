@@ -1,7 +1,7 @@
-# OMAR.OS — Content Guide
+# BOUHDIDA — Content Guide
 
-> Status: **Proposed, pending approval.**
-> How personal content is stored, supplied, and verified. The type definitions below are **shapes only**. They contain no personal data.
+> Status: **Active.**
+> How currently published personal content is stored, supplied, and verified. Content is kept in typed modules under `src/content/`.
 
 ## 1. Rules
 
@@ -10,96 +10,27 @@
 3. **Missing means missing.** Optional fields are omitted. Required-but-absent content leaves the module empty and the app shows an `EmptyState`.
 4. **Content lives only in `src/content/`**, as typed TypeScript. Components and the terminal read from it. They never contain hard-coded personal facts.
 5. **Plain data only:** strings, numbers, arrays, objects. No JSX, no HTML strings. Text is rendered as text nodes.
-6. **Every URL** must be `https:` or `mailto:` and pass the URL policy.
+6. **Every URL** must use a scheme allowed by `src/lib/safeUrl.ts` and pass its validation.
 7. **Review gate:** each content file is reviewed line by line by Omar before it is merged. The PR or commit notes "content reviewed by Omar".
 
-## 2. Files and shapes
+## 2. Typed content modules
 
-These are proposals for the Phase 5.1 types. Field lists are minimal. A field is added only when Omar has data for it and a UI that needs it.
+Shared strict TypeScript shapes live in `content/types.ts`. Current content is split by
+subject:
 
-### `content/types.ts` (shared)
+- `profile.ts` — name, brand, academic direction, positioning and professional interests.
+- `education.ts` — completed and ongoing academic records.
+- `experience.ts` — professional experience; unconfirmed entries have an explicit status.
+- `projects.ts` — academic work, public repositories and proposed concepts with status,
+  supplied technologies, scope, implementation details and approved links.
+- `skills.ts` — skill categories and names only; no inferred levels.
+- `career.ts` — cybersecurity and cloud internship target, duration and preferred start.
+- `contact.ts` — approved public email and profile links.
 
-```ts
-export type ExternalLink = {
-  label: string
-  href: string // https: or mailto: only
-}
-```
-
-### `content/identity.ts`
-
-```ts
-export type Identity = {
-  name: string
-  headline?: string // supplied by Omar
-  summary?: string // supplied by Omar
-  location?: string // only if Omar wants it public
-  details?: { label: string; value: string }[]
-}
-export const identity: Identity | null = null
-```
-
-### `content/projects.ts`
-
-```ts
-export type Project = {
-  id: string // unique, slug: ^[a-z0-9-]{1,64}$ (used as hash param)
-  title: string
-  summary: string
-  stack?: string[] // only technologies Omar confirms
-  links?: ExternalLink[]
-  status?: string // free text supplied by Omar; no enum invented
-  period?: string // as supplied
-  highlights?: string[] // only facts Omar confirms
-}
-export const projects: Project[] = []
-```
-
-### `content/education.ts`
-
-```ts
-export type EducationEntry = {
-  id: string
-  institution: string
-  program?: string
-  period?: string // as supplied
-  notes?: string[]
-}
-export type Certification = {
-  id: string
-  name: string
-  issuer?: string
-  date?: string
-  credentialUrl?: string // verifiable link if Omar has one
-}
-export const education: EducationEntry[] = []
-export const certifications: Certification[] = [] // stays empty unless Omar supplies real ones
-```
-
-### `content/skills.ts`
-
-```ts
-export type SkillCategory = {
-  id: string
-  label: string
-  skills: { name: string; note?: string }[] // no levels/percentages unless Omar supplies them
-}
-export const skillCategories: SkillCategory[] = []
-```
-
-### `content/contact.ts`
-
-```ts
-export type ContactInfo = {
-  email?: string // address Omar approves for public display
-  linkedin?: ExternalLink
-  github?: ExternalLink
-  cv?: { label: string; href: string; language?: string }[] // files in /public
-}
-export const contact: ContactInfo | null = null
-```
-
-The terminal's virtual filesystem is generated from these modules. There is no separate terminal content file.
+The existing `identity.ts` is a compatibility re-export of `profile.ts`, not a second
+source of profile facts. Application previews and the simulated terminal read the same
+modules directly. Empty or pending data must render a clear status rather than invented
+details. The terminal does not access a real filesystem.
 
 ## 3. Intake checklist for Omar
 
@@ -153,7 +84,14 @@ Tests in `src/content/__tests__/` verify:
 
 These tests check form, not truth. Accuracy is Omar's review responsibility (rule 7).
 
-## 5. Updating content
+## 5. Current publication scope
+
+The public application registry contains eight modules: Identity, Education, Experience,
+Projects, Skills, Career, Terminal and Contact. Certifications, languages, activities and
+Labs are intentionally not published in the current portfolio scope. New public content
+requires owner approval and a corresponding update to its centralized typed module.
+
+## 6. Updating content
 
 1. Edit the relevant file in `src/content/`.
 2. Run `npm run test` (content tests) and `npm run typecheck`.

@@ -1,4 +1,4 @@
-# OMAR.OS — Development Roadmap
+# BOUHDIDA — Development Roadmap
 
 > Status: **Proposed, pending approval.**
 > Quality over speed. No time estimates. Each phase ends in a working, tested, deployable state. Phases are approved individually before they start.
@@ -22,10 +22,10 @@ Scope: no UI features.
 | 0.3  | ESLint 9 flat config with type-aware rules, `react-hooks`, `jsx-a11y`, security bans (`no-eval`, `no-new-func`, `no-implied-eval`, `react/no-danger`), layer-boundary `no-restricted-imports`. Prettier. |
 | 0.4  | Vitest + Testing Library + jsdom; one smoke test; coverage via v8.                                                                                                                                       |
 | 0.5  | Path alias `@/` → `src/`, kept in sync across Vite, TS, and Vitest.                                                                                                                                      |
-| 0.6  | `vercel.json` with security headers and CSP baseline. GitHub Actions CI: install, typecheck, lint, format check, test, build, audit.                                                                     |
+| 0.6  | GitHub Actions workflow for GitHub Pages: install, typecheck, lint, format check, test, build, and deploy the `dist/` artifact.                                                                          |
 | 0.7  | Empty folder skeleton per ARCHITECTURE §3 with README stubs where useful. Docs committed.                                                                                                                |
 
-Exit: `npm run typecheck`, `lint`, `format:check`, `test`, `build` all pass; a blank page deploys to a Vercel preview with the headers present and no CSP violations in the console.
+Exit: `npm run typecheck`, `lint`, `format:check`, `test`, and `build` all pass; the GitHub Pages deployment workflow succeeds.
 
 ## Phase 1 — Design system
 
@@ -103,18 +103,19 @@ Exit: each app renders only supplied data, shows an empty state when data is mis
 
 Exit: allowlist guard test proves no unknown command executes; lint confirms no banned APIs in `engine/`; every command output traces to `content/` or the command itself.
 
-## Phase 7 — Arcade
+## Phase 7 — Labs
 
-Blocked on OQ-1 (game selection).
+Labs is not part of the current eight-application registry. Any future Labs or Arcade
+module requires a separately approved scope and verified content; no games or laboratory
+activities are represented as available.
 
-| Task | Detail                                                                                 |
-| ---- | -------------------------------------------------------------------------------------- |
-| 7.1  | Launcher UI and game manifest type.                                                    |
-| 7.2  | Shared game utilities (loop, input, pause on blur/minimize) with tests for pure logic. |
-| 7.3  | First game, lazy-loaded, keyboard and touch controls, optional high score.             |
-| 7.4  | Additional games, one at a time, each its own chunk.                                   |
+| Task | Detail                                                                                  |
+| ---- | --------------------------------------------------------------------------------------- |
+| 7.1  | Define lab content and scope only after approved information is supplied.               |
+| 7.2  | Implement selected modules with accessible keyboard and touch interactions.             |
+| 7.3  | Load interactive modules on demand and respect reduced-motion and inactive-state rules. |
 
-Exit: no game code in the initial or Arcade launcher chunk; games pause when not visible.
+Exit: only implemented and verified modules are presented as available; no placeholder games or lab results are fabricated.
 
 ## Phase 8 — Hardening and launch
 

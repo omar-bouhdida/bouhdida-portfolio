@@ -2,28 +2,28 @@
 
 > Central development tracking document.
 >
-> Last updated: 2026-11-30  
+> Last updated: 2026-12-02
 > Project owner: Omar Bouhdida  
-> Current phase: Phase 0 — Tooling and Foundation  
-> Overall status: Documentation prepared; implementation not started.
+> Current phase: Phase 5 — Content-driven portfolio
+> Overall status: The workstation, eight cybersecurity-focused application modules, centralized portfolio content, and safe simulated terminal are implemented; broader OS and launch requirements remain.
 
 ---
 
 ## 1. Project Status
 
-| Item                      | Status         |
-| ------------------------- | -------------- |
-| Project concept           | Documented     |
-| Requirements              | Draft prepared |
-| Architecture              | Draft prepared |
-| Design system             | Draft prepared |
-| Technical decisions       | Recorded       |
-| Development roadmap       | Prepared       |
-| Content guide             | Prepared       |
-| Repository implementation | Not started    |
-| Automated tests           | Not configured |
-| CI/CD                     | Not configured |
-| Deployment                | Not configured |
+| Item                      | Status                                          |
+| ------------------------- | ----------------------------------------------- |
+| Project concept           | Documented                                      |
+| Requirements              | Draft prepared                                  |
+| Architecture              | Draft prepared                                  |
+| Design system             | Draft prepared                                  |
+| Technical decisions       | Recorded                                        |
+| Development roadmap       | Prepared                                        |
+| Content guide             | Prepared                                        |
+| Repository implementation | Implemented for the current portfolio milestone |
+| Automated tests           | Configured; 41 tests passing                    |
+| CI/CD                     | GitHub Pages workflow prepared; awaiting push   |
+| Deployment                | Prepared; not yet deployed                      |
 
 **Important:** Documentation preparation does not count as implementation completion. No feature, test, deployment or acceptance criterion is marked complete without evidence.
 
@@ -31,17 +31,17 @@
 
 ## 2. Phase Overview
 
-| Phase | Name                   | Status      | Completion |
-| ----- | ---------------------- | ----------- | ---------: |
-| 0     | Tooling and foundation | Not started |         0% |
-| 1     | Design system          | Not started |         0% |
-| 2     | Window manager core    | Not started |         0% |
-| 3     | Shell and routing      | Not started |         0% |
-| 4     | Mobile presenter       | Not started |         0% |
-| 5     | Content-driven apps    | Blocked     |         0% |
-| 6     | Terminal               | Not started |         0% |
-| 7     | Arcade                 | Blocked     |         0% |
-| 8     | Hardening and launch   | Not started |         0% |
+| Phase | Name                   | Status                                               | Completion |
+| ----- | ---------------------- | ---------------------------------------------------- | ---------: |
+| 0     | Tooling and foundation | In progress                                          |          — |
+| 1     | Design system          | In progress                                          |          — |
+| 2     | Window manager core    | Not started                                          |          — |
+| 3     | Shell and routing      | In progress; current shell has no hash routing       |          — |
+| 4     | Mobile presenter       | In progress; responsive application previews exist   |          — |
+| 5     | Content-driven apps    | Implemented for the current eight-app registry       |          — |
+| 6     | Simulated terminal     | Implemented with a safe content-backed allowlist     |          — |
+| 7     | Labs                   | Future module; no lab content or games are available |          — |
+| 8     | Hardening and launch   | Pages workflow prepared; deployment pending approval |          — |
 
 Percentages are based on verified task completion, not time spent or code volume.
 
@@ -70,20 +70,19 @@ Percentages are based on verified task completion, not time spent or code volume
 - [ ] 0.4 Configure V8 coverage.
 - [ ] 0.4 Create and execute an initial smoke test.
 - [ ] 0.5 Configure `@/` path aliases across Vite, TypeScript and Vitest.
-- [ ] 0.6 Create `vercel.json` with security headers and CSP baseline.
-- [ ] 0.6 Configure GitHub Actions CI.
+- [x] 0.6 Configure the GitHub Pages deployment workflow for Node.js 22.
 - [ ] 0.7 Create the project folder structure.
 - [ ] 0.7 Add useful README stubs where needed.
 
 ### Verification
 
-- [ ] `npm run typecheck`
-- [ ] `npm run lint`
-- [ ] `npm run format:check`
-- [ ] `npm run test`
-- [ ] `npm run build`
+- [x] `npm run typecheck`
+- [x] `npm run lint`
+- [x] `npm run format:check`
+- [x] `npm run test`
+- [x] `npm run build`
 - [ ] `npm audit`
-- [ ] Vercel preview deployment succeeds.
+- [ ] GitHub Pages workflow succeeds after the approved push and Pages source setup.
 - [ ] Security headers are present.
 - [ ] No CSP violations in the browser console.
 
@@ -332,31 +331,25 @@ Percentages are based on verified task completion, not time spent or code volume
 - [ ] 6.6 Implement tappable suggestions.
 - [ ] 6.6 Verify on-screen keyboard behavior.
 
-### Initial command allowlist
+### Current simulated terminal command allowlist
 
 ```text
 help
-about
 whoami
-ls
-cd
-pwd
-cat
-tree
-open
-clear
-history
-echo
-date
-theme
-contact
+about
 projects
-skills
+projects --all
 education
-sudo
+skills
+certifications
+experience
+career
+contact
+neofetch
+clear
 ```
 
-The `sudo` command always refuses execution.
+All commands read the typed portfolio modules or display static local simulation details. No real shell, host filesystem, or network access is available.
 
 ### Verification
 
@@ -374,36 +367,18 @@ The `sudo` command always refuses execution.
 
 ---
 
-## Phase 7 — Arcade
+## Phase 7 — Labs
 
-**Status:** Blocked on game selection  
-**Objective:** Add optional interactive mini-games.
+**Status:** Future module
+**Objective:** Add only owner-approved, implemented lab experiences. The current LABS.exe preview is an explicit empty state; no games are available.
 
 ### Task checklist
 
-- [ ] 7.1 Decide which games to include.
-- [ ] 7.1 Implement Arcade launcher.
-- [ ] 7.1 Define game manifest type.
-- [ ] 7.2 Implement shared game utilities.
-- [ ] 7.2 Implement game loop.
-- [ ] 7.2 Implement keyboard and touch input.
-- [ ] 7.2 Implement pause-on-blur/minimize behavior.
-- [ ] 7.2 Test pure game logic.
-- [ ] 7.3 Implement first selected game.
-- [ ] 7.3 Lazy-load the game.
-- [ ] 7.3 Implement keyboard and touch controls.
-- [ ] 7.3 Implement optional high scores.
-- [ ] 7.4 Add additional games individually.
+- [ ] 7.1 Define lab content and scope from approved information.
+- [ ] 7.2 Implement selected modules with accessible keyboard and touch interactions.
+- [ ] 7.3 Load interactive modules on demand and respect reduced-motion behavior.
 
-### Verification
-
-- [ ] Games load independently.
-- [ ] Games are excluded from the initial bundle.
-- [ ] Games pause when not visible.
-- [ ] Touch and keyboard controls work.
-- [ ] High scores are optional and safely persisted.
-
-**Exit criteria:** The launcher and selected games work independently without affecting the core desktop.
+**Exit criteria:** Only implemented and verified modules are presented as available.
 
 ---
 
@@ -459,7 +434,8 @@ Decisions are maintained in `docs/DECISIONS.md`.
 | D-001    | Static SPA, no backend                  | Accepted                            |
 | D-002    | Four-layer architecture                 | Accepted                            |
 | D-003    | Lazy-loaded application registry        | Accepted                            |
-| D-004    | Vercel free-tier hosting                | Accepted                            |
+| D-004    | Vercel free-tier hosting                | Superseded by D-025                 |
+| D-025    | GitHub Pages custom-domain deployment   | Accepted                            |
 | D-005    | Hash routing and single source of truth | Accepted                            |
 | D-006    | Custom Pointer Events for drag/resize   | Accepted                            |
 | D-007    | Zustand focused stores                  | Accepted                            |
@@ -484,16 +460,16 @@ New decisions must be appended to `DECISIONS.md`. Existing decisions must not be
 
 # 5. Open Questions and Blockers
 
-| ID   | Question                                                 | Required by | Status |
-| ---- | -------------------------------------------------------- | ----------- | ------ |
-| OQ-1 | Which arcade games should be included?                   | Phase 7     | Open   |
-| OQ-2 | Final public email, LinkedIn, GitHub and CV files        | Phase 5     | Open   |
-| OQ-3 | Verified identity, project, education and skills content | Phase 5     | Open   |
-| OQ-4 | English only or English/French?                          | Phase 0     | Open   |
-| OQ-5 | Is amber acceptable for errors and destructive states?   | Phase 1     | Open   |
-| OQ-6 | Approve final palette hex values                         | Phase 1     | Open   |
-| OQ-7 | Custom domain or default Vercel domain?                  | Phase 8     | Open   |
-| OQ-8 | Confirm no analytics in v1                               | Phase 8     | Open   |
+| ID   | Question                                                 | Required by | Status                                     |
+| ---- | -------------------------------------------------------- | ----------- | ------------------------------------------ |
+| OQ-1 | Which lab modules, if any, should be added?              | Phase 7     | Open                                       |
+| OQ-2 | Confirm the listed English, French and Italian B1 levels | Phase 5     | Open                                       |
+| OQ-3 | Confirm EUKLYDIA role, responsibilities and dates        | Phase 5     | Open                                       |
+| OQ-4 | English only or English/French?                          | Phase 0     | Open                                       |
+| OQ-5 | Is amber acceptable for errors and destructive states?   | Phase 1     | Open                                       |
+| OQ-6 | Approve final palette hex values                         | Phase 1     | Open                                       |
+| OQ-7 | Custom domain or default Vercel domain?                  | Phase 8     | Answered: bouhdida.me; Pages setup pending |
+| OQ-8 | Confirm no analytics in v1                               | Phase 8     | Open                                       |
 
 Additional technical checks:
 
@@ -511,18 +487,118 @@ Tests are recorded only after actual execution.
 
 ## Initial baseline
 
-| Check                | Result  | Evidence      |
-| -------------------- | ------- | ------------- |
-| TypeScript typecheck | Not run | Not available |
-| ESLint               | Not run | Not available |
-| Prettier             | Not run | Not available |
-| Vitest               | Not run | Not available |
-| Production build     | Not run | Not available |
-| npm audit            | Not run | Not available |
-| Vercel deployment    | Not run | Not available |
-| CSP verification     | Not run | Not available |
+| Check                   | Result  | Evidence                                      |
+| ----------------------- | ------- | --------------------------------------------- |
+| TypeScript typecheck    | Not run | Not available                                 |
+| ESLint                  | Not run | Not available                                 |
+| Prettier                | Not run | Not available                                 |
+| Vitest                  | Not run | Not available                                 |
+| Production build        | Not run | Not available                                 |
+| npm audit               | Not run | Not available                                 |
+| GitHub Pages deployment | Pending | Requires approved push and Pages source setup |
+| CSP verification        | Not run | Not available                                 |
 
 No test results are currently claimed as passing.
+
+## Comprehensive portfolio expansion — 2026-12-01
+
+Added typed profile, education, experience, projects, skills, certifications,
+languages, activities, career and contact content. The ten registered application
+previews and allowlisted terminal commands consume these shared records. Public
+repository links, project statuses, planned concepts, language-verification state and
+the EUKLYDIA details-pending state are displayed without inventing missing information.
+Repository inspection confirmed that Project-todo-ui provides task creation, listing,
+editing and deletion through a locally configured API; the API implementation is not
+included in that repository.
+
+Commands executed:
+
+- `npm run typecheck` — passed.
+- `npm run lint` — passed.
+- `npm run test` — passed; 7 test files, 39 tests.
+- `npm run build` — passed.
+- `npm run format:check` — passed.
+
+Manual verification:
+
+- Confirmed all ten launchers and the Projects detail preview in the browser.
+- Confirmed `projects --all` prints the shared project records and planned/proposed labels.
+- At a 375 px mobile viewport, the document and app preview had no horizontal overflow.
+
+Owner confirmation still needed for the listed B1 language levels and EUKLYDIA role,
+responsibilities and dates.
+
+## Portfolio content implementation — 2026-11-30 (initial content set)
+
+The documented identity is centralized in typed content modules and consumed by the
+terminal commands and all seven application previews. Project, education, detailed
+skills, and contact records remain empty because the approved source documentation does
+not provide those details. Previews and terminal commands state this explicitly.
+
+Commands executed:
+
+- `npm run typecheck` — passed.
+- `npm run lint` — passed.
+- `npm run test` — passed; 7 test files, 31 tests.
+- `npm run build` — passed.
+- `npm run format:check` — passed.
+
+Manual verification:
+
+- Checked all seven application previews in the desktop browser; each showed its
+  documented content or an explicit empty state.
+- Checked the About command and the Skills preview.
+- At a 390 px mobile viewport, the page had no horizontal overflow and the app preview
+  fit within the viewport.
+
+Remaining content requires Omar's review and additional supplied or approved project,
+education, skills, and contact details.
+
+## Public contact and proposal content update — 2026-11-30 (before completion)
+
+Added the user-supplied public contact links and the CYBERTRACK and AegisOps records to
+the typed content modules. Both project previews and the `projects` command display the
+provided statuses, scope, and proposal labels; neither project is presented as
+implemented or deployed. Education, certifications, and a detailed skills inventory
+were not yet supplied at this point.
+
+Commands executed:
+
+- `npm run typecheck` — passed.
+- `npm run lint` — passed.
+- `npm run test` — passed; 7 test files, 35 tests.
+- `npm run build` — passed.
+- `npm run format:check` — passed.
+
+Manual verification:
+
+- Checked the project command and both project records in the application preview.
+- Verified the mailto, LinkedIn, and GitHub links and their safe external-link attributes.
+- At a 390 px mobile viewport, the page had no horizontal overflow; the project preview
+  fit the viewport and its content remained vertically scrollable.
+
+## Portfolio content completion — 2026-11-30
+
+Added the supplied education profile and categorized skills, plus three academic
+project records. All five project records now share typed content used by both the
+terminal command and the Projects application. Each record has an accessible detail
+view, with proposed technologies distinguished from technologies used. Arcade remains
+registered as Arcade.exe, marked as a future module, and has no games configured.
+
+Commands executed:
+
+- `npm run typecheck` — passed.
+- `npm run lint` — passed.
+- `npm run test` — passed; 7 test files, 37 tests.
+- `npm run build` — passed.
+- `npm run format:check` — passed.
+
+Manual verification:
+
+- Confirmed `education` and `skills` terminal commands return the populated modules.
+- Opened all five project detail views and verified their statuses and proposal labels.
+- At a 390 px mobile viewport, the page had no horizontal overflow and project details
+  remained vertically scrollable. No browser runtime errors occurred.
 
 ## Verification record template
 
@@ -557,34 +633,32 @@ Next action:
 
 # 7. Change Log
 
-| Date       | Change                                  | Status     |
-| ---------- | --------------------------------------- | ---------- |
-| 2026-11-30 | Initial project specifications prepared | Documented |
-| 2026-11-30 | Architecture documentation added        | Documented |
-| 2026-11-30 | Requirements documentation added        | Documented |
-| 2026-11-30 | Design system documentation added       | Documented |
-| 2026-11-30 | Development roadmap added               | Documented |
-| 2026-11-30 | Content guide added                     | Documented |
-| 2026-11-30 | Decision log added                      | Documented |
-| 2026-11-30 | README and progress tracking prepared   | Documented |
+| Date       | Change                                                     | Status     |
+| ---------- | ---------------------------------------------------------- | ---------- |
+| 2026-11-30 | Initial project specifications prepared                    | Documented |
+| 2026-11-30 | Architecture documentation added                           | Documented |
+| 2026-11-30 | Requirements documentation added                           | Documented |
+| 2026-11-30 | Design system documentation added                          | Documented |
+| 2026-11-30 | Development roadmap added                                  | Documented |
+| 2026-11-30 | Content guide added                                        | Documented |
+| 2026-11-30 | Decision log added                                         | Documented |
+| 2026-11-30 | README and progress tracking prepared                      | Documented |
+| 2026-11-30 | Typed content modules and data-driven previews implemented | Verified   |
+| 2026-11-30 | Public contact links and proposed project records added    | Verified   |
+| 2026-11-30 | Education, skills, and academic project content completed  | Verified   |
+| 2026-12-01 | Comprehensive profile and ten-app content expansion        | Verified   |
 
 ---
 
 # 8. Current Next Actions
 
-The next implementation milestone is Phase 0.
+The next work is remaining OS architecture and launch hardening, plus owner review of
+the explicitly pending language and EUKLYDIA details.
 
-1. [ ] Create the Git repository.
-2. [ ] Add all project documentation.
-3. [ ] Review and approve the proposed specifications.
-4. [ ] Initialize Vite + React + TypeScript.
-5. [ ] Configure Node.js 22 and dependency pins.
-6. [ ] Configure Tailwind CSS v4.
-7. [ ] Configure ESLint and Prettier.
-8. [ ] Configure Vitest and Testing Library.
-9. [ ] Configure GitHub Actions.
-10. [ ] Configure Vercel and verify security headers.
-11. [ ] Complete the Phase 0 acceptance checklist.
+1. [ ] Confirm language levels and EUKLYDIA experience details.
+2. [ ] Continue the planned window manager and routing architecture.
+3. [ ] Complete accessibility, performance, security and browser compatibility audits.
+4. [ ] Add Labs content only after its scope is approved and implemented.
 
 ---
 
@@ -610,5 +684,5 @@ A phase can only be marked complete when its acceptance criteria are satisfied a
 **Project:** OMAR.OS  
 **Owner:** Omar Bouhdida  
 **Tracking document:** PROGRESS.md  
-**Current phase:** Phase 0 — Tooling and Foundation  
-**Current implementation status:** Not started.
+**Current phase:** Phase 5 — Content-driven portfolio
+**Current implementation status:** Current portfolio milestone verified; longer-term OS roadmap remains in progress.

@@ -1,73 +1,39 @@
-# React + TypeScript + Vite
+# BOUHDIDA — Personal Cybersecurity Workstation
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+BOUHDIDA is a static React, TypeScript, and Vite portfolio featuring a cybersecurity
+workstation interface, a decorative digital-rain background, content-driven application
+previews, and a safe simulated terminal.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 22.x and npm:
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Run the project checks before proposing changes:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm run lint
+npm run typecheck
+npm run test
+npm run build
+npm run format:check
 ```
+
+## GitHub Pages deployment
+
+The `master` branch deploys through
+[`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml). The workflow can also
+be started manually from the repository's Actions tab. It runs the project checks,
+builds the site, and deploys the `dist/` artifact using GitHub Pages actions.
+
+The custom domain is declared in [`public/CNAME`](./public/CNAME) and copied into the
+build output. Configure the repository's Pages source to **GitHub Actions** and set up
+the domain's DNS at the domain provider according to GitHub Pages' current custom-domain
+instructions. Do not change nameservers as part of this deployment workflow.
+
+The site should be considered deployed only after the Actions deployment succeeds and
+the custom domain serves the expected site with a valid HTTPS certificate.

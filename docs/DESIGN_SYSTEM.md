@@ -1,6 +1,6 @@
-# OMAR.OS — Design System
+# BOUHDIDA — Design System
 
-> Status: **Proposed, pending approval.** Colors are **provisional** until Omar approves them (REQUIREMENTS OQ-6).
+> Status: **Current direction.** Palette reflects the BOUHDIDA workstation design.
 
 ## 1. Visual identity
 
@@ -13,23 +13,24 @@ Principle: **the SOC layer carries the information, the CRT layer carries the at
 
 ## 2. Color
 
-Palette: midnight navy, charcoal, electric cyan, phosphor green, restrained amber.
+Palette: near-black green, deep green, electric cyan, phosphor green, restrained amber.
 
-### 2.1 Provisional tokens
+### 2.1 Current tokens
 
 | Token              | Hex       | Role                                                             |
 | ------------------ | --------- | ---------------------------------------------------------------- |
-| `--bg-base`        | `#0A1020` | Midnight navy, desktop background                                |
-| `--surface`        | `#121A2E` | Window and panel background                                      |
-| `--surface-raised` | `#1B2234` | Charcoal-navy, title bars, menus, hover                          |
-| `--border-subtle`  | `#2A3450` | Decorative separators (no contrast requirement)                  |
-| `--border-control` | `#617397` | Borders of interactive controls and focus-adjacent edges (≥ 3:1) |
-| `--text`           | `#D8E3F2` | Primary text                                                     |
-| `--text-muted`     | `#8EA0BC` | Secondary text                                                   |
-| `--accent`         | `#00E5FF` | Electric cyan, primary accent, links, focus ring, selection      |
-| `--success`        | `#3DFF8B` | Phosphor green, terminal output, "online/ok" status              |
-| `--warning`        | `#FFB020` | Restrained amber, warnings, errors (with icon + text), sparingly |
-| `--on-accent`      | `#0A1020` | Text placed on solid accent/success/warning fills                |
+| `--bg-base`        | `#030805` | Near-black green, desktop background                             |
+| `--terminal-bg`    | `#07130B` | Deep green, terminal background                                  |
+| `--surface`        | `#101A25` | Window and panel background                                      |
+| `--surface-raised` | `#172432` | Charcoal-navy, title bars, menus, hover                          |
+| `--border-subtle`  | `#263746` | Decorative separators (no contrast requirement)                  |
+| `--border-control` | `#637B8F` | Borders of interactive controls and focus-adjacent edges (≥ 3:1) |
+| `--text`           | `#E5F1F5` | Primary text                                                     |
+| `--text-muted`     | `#8DA2B1` | Secondary text                                                   |
+| `--accent`         | `#55D6E8` | Electric cyan, primary accent, links, focus ring, selection      |
+| `--success`        | `#65E6A5` | Phosphor green, terminal output, "online/ok" status              |
+| `--warning`        | `#F0BD69` | Restrained amber, warnings, errors (with icon + text), sparingly |
+| `--on-accent`      | `#030805` | Text placed on solid accent/success/warning fills                |
 
 Usage rules:
 
@@ -40,17 +41,17 @@ Usage rules:
 
 ### 2.2 Contrast (computed)
 
-Ratios computed with the WCAG relative-luminance formula for the provisional values.
+Ratios computed with the WCAG relative-luminance formula for the current token values.
 
-| Foreground                            | on `--bg-base`        | on `--surface` | on `--surface-raised` | Requirement |
-| ------------------------------------- | --------------------- | -------------- | --------------------- | ----------- |
-| `--text`                              | 14.61                 | 13.35          | 12.22                 | ≥ 4.5 ✅    |
-| `--text-muted`                        | 7.13                  | 6.52           | 5.97                  | ≥ 4.5 ✅    |
-| `--accent`                            | 12.32                 | 11.26          | 10.30                 | ≥ 4.5 ✅    |
-| `--success`                           | 14.33                 | 13.09          | 11.98                 | ≥ 4.5 ✅    |
-| `--warning`                           | 10.36                 | 9.47           | 8.67                  | ≥ 4.5 ✅    |
-| `--border-control`                    | 3.98                  | 3.63           | 3.33                  | ≥ 3.0 ✅    |
-| `--on-accent` on cyan / green / amber | 12.32 / 14.33 / 10.36 | n/a            | n/a                   | ≥ 4.5 ✅    |
+| Foreground                            | on `--bg-base`        | on `--terminal-bg` | on `--surface` | on `--surface-raised` | Requirement |
+| ------------------------------------- | --------------------- | ------------------ | -------------- | --------------------- | ----------- |
+| `--text`                              | 17.52                 | 16.47              | 15.24          | 13.66                 | ≥ 4.5 ✅    |
+| `--text-muted`                        | 7.62                  | 7.17               | 6.63           | 5.94                  | ≥ 4.5 ✅    |
+| `--accent`                            | 11.69                 | 10.99              | 10.17          | 9.12                  | ≥ 4.5 ✅    |
+| `--success`                           | 12.89                 | 12.12              | 11.21          | 10.05                 | ≥ 4.5 ✅    |
+| `--warning`                           | 11.71                 | 11.01              | 10.19          | 9.13                  | ≥ 4.5 ✅    |
+| `--border-control`                    | 4.57                  | 4.30               | 3.98           | 3.57                  | ≥ 3.0 ✅    |
+| `--on-accent` on cyan / green / amber | 11.69 / 12.89 / 11.71 | n/a                | n/a            | n/a                   | ≥ 4.5 ✅    |
 
 `--border-subtle` is decorative only. It is **not** used to delimit an interactive control. These numbers are re-verified whenever a token changes, and a unit test for token pairs is added in Phase 1.
 
@@ -85,18 +86,18 @@ Motion (the library) is used for window open, close, and minimize only.
 | Boot lines   | typed, ~1.5–2.5 s total | always skippable              |
 
 - Under reduced motion (OS setting or user override): all of the above become instant, boot text appears without typing, and CRT flicker is off.
-- No parallax, no looping decorative animation except the optional CRT flicker/cursor blink, both disabled under reduced motion.
+- No parallax or fake system activity. The optional digital-rain canvas and cursor blink are disabled under reduced motion.
 
-## 6. CRT effects (`crt.css`, CSS only)
+## 6. CRT and background effects
 
-Layered in `<CrtOverlay/>` with `pointer-events: none`:
+CRT treatment is layered with CSS and `pointer-events: none`:
 
 1. Scanlines: repeating gradient at low opacity.
 2. Vignette: radial gradient at the screen edges.
 3. Phosphor glow: `text-shadow` on accent and success text only, small radius.
 4. Optional flicker: very low-amplitude opacity animation.
 
-Rules: maximum combined overlay opacity is capped so body text still meets contrast with the overlay applied; toggle in tray and settings; auto-off under `prefers-reduced-motion`; no WebGL, no canvas, no 3D in v1.
+The standalone digital-rain background is the sole Canvas exception in v1. It is decorative, sits behind the workstation, never captures pointer input, and pauses for hidden documents or `prefers-reduced-motion`. CRT overlays remain CSS-only; no other Canvas effects, WebGL, or 3D are in scope.
 
 ## 7. Components (`src/ui/`)
 

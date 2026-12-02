@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
-describe('OMAR.OS testing environment', () => {
+describe('BOUHDIDA testing environment', () => {
   it('runs tests successfully', () => {
     expect(1 + 1).toBe(2)
   })
 
   it('supports DOM matchers', () => {
     const element = document.createElement('div')
-    element.textContent = 'OMAR.OS'
+    element.textContent = 'BOUHDIDA'
 
     document.body.appendChild(element)
 

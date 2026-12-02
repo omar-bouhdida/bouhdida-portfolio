@@ -1,11 +1,11 @@
-# OMAR.OS — Architecture
+# BOUHDIDA — Architecture
 
 > Status: **Proposed, pending approval of the documentation set.**
 > Source of truth for structure and boundaries. Decisions and their rationale are recorded in [DECISIONS.md](./DECISIONS.md).
 
 ## 1. Overview
 
-OMAR.OS is a **static single-page application**. There is no backend, no server-side rendering, and no router library. It is built with Vite and deployed to the Vercel free tier as static files.
+BOUHDIDA is a **static single-page application**. There is no backend, no server-side rendering, and no router library. It is built with Vite and deployed as static files to GitHub Pages through GitHub Actions.
 
 | Concern   | Choice                                                             |
 | --------- | ------------------------------------------------------------------ |
@@ -16,14 +16,14 @@ OMAR.OS is a **static single-page application**. There is no backend, no server-
 | State     | Zustand (small, focused stores)                                    |
 | Icons     | Lucide                                                             |
 | Tests     | Vitest, Testing Library, jsdom                                     |
-| Hosting   | Vercel (free tier), static output                                  |
+| Hosting   | GitHub Pages (static output, deployed by GitHub Actions)           |
 
 ## 2. Layering
 
 Dependencies point **downward only**. A lower layer never imports from a higher one.
 
 ```
-apps/      Identity, Projects, Education, Skills, Terminal, Arcade, Contact
+apps/      Identity, Education, Projects, Skills, Certifications, Experience, Terminal, Labs, Career, Contact
    ↓
 os/        desktop shell, window manager, taskbar, app registry, boot, mobile presenter
    ↓
@@ -44,6 +44,10 @@ These are enforced with ESLint `no-restricted-imports` boundary rules (Phase 0) 
 
 ## 3. Folder structure
 
+The following is the proposed target structure. The current compact implementation
+renders the application previews through `os/desktop/PreviewContent.tsx`; it does not
+yet have the full window manager or separate application component folders.
+
 ```
 omar-os/
 ├─ public/                     favicon, og-image, CV file (supplied by Omar)
@@ -58,15 +62,13 @@ omar-os/
 │  │  ├─ routing/              hash codec + store sync (see §6)
 │  │  └─ effects/              CrtOverlay, BootScreen
 │  ├─ apps/
-│  │  ├─ identity/  projects/  education/  skills/  contact/
-│  │  ├─ terminal/
-│  │  │  ├─ Terminal.tsx       view only
-│  │  │  └─ engine/            parser, commands/, vfs, autocomplete (pure TS)
-│  │  └─ arcade/
-│  │     ├─ Arcade.tsx         launcher
-│  │     └─ games/             one folder per game, each lazy-loaded
+│  │  ├─ identity/  education/  projects/  skills/
+│  │  ├─ experience/  career/  contact/
+│  │  └─ terminal/
+│  │     ├─ Terminal.tsx       view only
+│  │     └─ engine/            allowlisted commands (pure TS)
 │  ├─ stores/                  windowStore, desktopStore, settingsStore
-│  ├─ content/                 identity.ts, projects.ts, education.ts, skills.ts, contact.ts, types.ts
+│  ├─ content/                 profile, education, experience, projects, skills, career, contact
 │  ├─ ui/                      design-system primitives
 │  ├─ hooks/                   useMediaQuery, useDrag, useReducedMotion
 │  ├─ lib/                     geometry.ts, hashRoute.ts, cn.ts, a11y helpers
@@ -101,7 +103,14 @@ Each app exports a manifest. The registry is the only place that lists apps.
 
 ```ts
 type AppId =
-  'identity' | 'projects' | 'education' | 'skills' | 'terminal' | 'arcade' | 'contact'
+  | 'identity'
+  | 'education'
+  | 'projects'
+  | 'skills'
+  | 'experience'
+  | 'terminal'
+  | 'career'
+  | 'contact'
 
 interface AppManifest {
   id: AppId
@@ -110,7 +119,7 @@ interface AppManifest {
   component: LazyExoticComponent<ComponentType<AppProps>>
   defaultSize: { w: number; h: number }
   minSize: { w: number; h: number }
-  singleInstance: true // all seven apps in v1
+  singleInstance: true // all eight registered applications
 }
 
 interface AppProps {
@@ -241,14 +250,15 @@ execute(input: string, session: Session, ctx: EngineContext): Result
 - **Virtual filesystem** is built at startup from `content/`. It is read-only. Path resolution is a pure function and rejects traversal outside the virtual root.
 - **No real execution.** The engine imports nothing from Node or the DOM, and performs no `fetch`. Side effects are returned as typed `Effect` values that the view applies to stores (e.g. `open-app`). The engine never imports a store.
 - **Output is data**, rendered as React text nodes. No `dangerouslySetInnerHTML`. Links are rendered from a typed `{ text, href }` line type after `href` is validated against the URL policy (§10).
-- Initial allowlist (final list is fixed in Phase 6 and changes require a DECISIONS entry): `help`, `about`, `whoami`, `ls`, `cd`, `pwd`, `cat`, `tree`, `open`, `clear`, `history`, `echo`, `date`, `theme`, `contact`, `projects`, `skills`, `education`, `sudo` (always refuses, as a joke).
+- Current portfolio command allowlist: `help`, `whoami`, `about`, `projects`, `projects --all`, `education`, `skills`, `experience`, `career`, `contact`, `neofetch`, and `clear`. Commands are simulated locally and display only data from `content/`.
+- `neofetch` is a portfolio display command only: its identity data comes from `content/`, and its host/session details are static application facts. It performs no host inspection.
 - Every command output derives from `content/` or from the command itself. Nothing is fabricated.
 
 ## 10. Security
 
 - **No dynamic code**: no `eval`, `new Function`, string-based timers, or inline event-handler strings. ESLint bans them (`no-eval`, `no-new-func`, `no-implied-eval`).
 - **No untrusted HTML**: `dangerouslySetInnerHTML` is banned by lint. All content is rendered as React nodes.
-- **URL policy** (`lib/safeUrl.ts`): outbound links only allow `https:` and `mailto:`. External links use `rel="noopener noreferrer"` and `target="_blank"`.
+- **URL policy** (`lib/safeUrl.ts`): outbound links allow `https:`, `mailto:`, and validated international `tel:` numbers. External web links use `rel="noopener noreferrer"` and `target="_blank"`.
 - **Hash input** is validated against the grammar in §7 before use.
 - **Security headers** in `vercel.json`: `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (deny camera, microphone, geolocation), `X-Frame-Options: DENY` (or CSP `frame-ancestors 'none'`).
 - **CSP baseline** (to be validated in Phase 0 against the real build): `default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`. `style-src-attr 'unsafe-inline'` is expected because Motion and drag transforms set inline `style` attributes. Scripts remain strict.
@@ -257,10 +267,10 @@ execute(input: string, session: Session, ctx: EngineContext): Result
 
 ## 11. Performance
 
-- Each app is its own lazy chunk. Each arcade game is its own lazy chunk, loaded only when launched.
+- Each app is its own lazy chunk. Future interactive lab modules should be loaded only when launched.
 - The initial bundle contains the shell, design system, stores, and the registry. It excludes all app code, the terminal engine, and all games.
 - Fonts are self-hosted (Fontsource), subsetted, and `font-display: swap`.
-- CRT effects are CSS only. No canvas or WebGL in v1. No 3D until the core is stable (see DECISIONS D-011).
+- CRT overlays remain CSS-only. The standalone, decorative `src/os/effects/DigitalRain.tsx` canvas is the sole v1 Canvas exception; it pauses when hidden or reduced motion is requested. No WebGL or 3D in v1.
 - Budget targets are in [REQUIREMENTS.md](./REQUIREMENTS.md) (NFR-PERF).
 
 ## 12. Accessibility architecture
@@ -274,7 +284,7 @@ execute(input: string, session: Session, ctx: EngineContext): Result
 
 ## 13. Build and deploy
 
-- `npm run build` produces `dist/`. Vercel serves it as a static site with the Vite framework preset.
-- Hash routing needs no rewrites. No `base` path is needed on Vercel.
-- Node version: 22 LTS, pinned via `.nvmrc` and `engines`.
-- CI (GitHub Actions): install, typecheck, lint, format check, test, build, audit.
+- `npm run build` produces `dist/`; `public/CNAME` is copied into the artifact for the custom domain.
+- Vite uses `base: '/'` for the custom-domain root.
+- Node version: 22.x, constrained by `package.json#engines` and the GitHub Actions workflow.
+- GitHub Actions validates dependencies, lint, typecheck, tests, formatting and build before deploying the Pages artifact.

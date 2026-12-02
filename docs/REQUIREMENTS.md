@@ -1,11 +1,11 @@
-# OMAR.OS — Requirements
+# BOUHDIDA — Requirements
 
 > Status: **Proposed, pending approval.**
 > IDs are stable. Reference them in commits, tests, and PROGRESS.md.
 
 ## 1. Product summary
 
-OMAR.OS is an interactive, cybersecurity-themed personal portfolio for **Omar Bouhdida**, an engineering student specializing in Cloud Computing and Cybersecurity. It presents as a hybrid of a retro CRT operating system, a modern SOC workstation, and a Linux-inspired desktop. It is inspired by the desktop experience of slimane.me; no code, assets, or layout from that site are copied.
+BOUHDIDA is an interactive, cybersecurity-themed personal portfolio for **Omar Bouhdida**, an engineering student specializing in Cloud Computing and Cybersecurity. It presents as a hybrid of a retro CRT operating system, a modern SOC workstation, and a Linux-inspired desktop. It is inspired by the desktop experience of slimane.me; no code, assets, or layout from that site are copied.
 
 ## 2. Goals and non-goals
 
@@ -35,7 +35,7 @@ OMAR.OS is an interactive, cybersecurity-themed personal portfolio for **Omar Bo
 
 | ID       | Requirement                                                                                                                                 |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| FR-OS-01 | Desktop shows one icon per app (7), keyboard navigable, activated by double-click, Enter, or single tap on touch.                           |
+| FR-OS-01 | Desktop shows one icon per registered app (10), keyboard navigable, activated by double-click, Enter, or single tap on touch.               |
 | FR-OS-02 | Opening an app creates a window; apps are single-instance, so opening again focuses the existing window.                                    |
 | FR-OS-03 | Windows can be focused, moved, resized, minimized, maximized/restored, and closed.                                                          |
 | FR-OS-04 | Z-order is derived from the window `order` array; the focused window is always frontmost.                                                   |
@@ -71,15 +71,16 @@ OMAR.OS is an interactive, cybersecurity-themed personal portfolio for **Omar Bo
 
 Content-driven apps render from `src/content/`. Field lists below are the contract; the content itself is supplied by Omar.
 
-| ID       | App           | Requirement                                                                                                                                                                                                |
-| -------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| FR-AP-ID | Identity.exe  | Shows name, role/title, summary, and profile details from `content/identity.ts`. Empty fields are omitted, not faked.                                                                                      |
-| FR-AP-PR | Projects.exe  | List and detail view from `content/projects.ts` (title, summary, stack, links, status as supplied). Selected project is a window `param`. Filter/sort only on supplied fields. Empty state if no projects. |
-| FR-AP-ED | Education.exe | Timeline/list from `content/education.ts` (institution, program, dates, notes as supplied). Certifications appear only if supplied.                                                                        |
-| FR-AP-SK | Skills.exe    | Skills grouped by category from `content/skills.ts`. No proficiency visuals unless supplied (CR-3).                                                                                                        |
-| FR-AP-CT | Contact.exe   | Links from `content/contact.ts`: `mailto:`, LinkedIn, GitHub, CV download. No form. Links validated by the URL policy. Copy-to-clipboard for email with accessible confirmation.                           |
-| FR-AP-TM | Terminal.exe  | Simulated terminal per FR-TM below.                                                                                                                                                                        |
-| FR-AP-AR | Arcade.exe    | Launcher listing available games; each game lazy-loaded on launch; keyboard and touch controls; pause on window blur/minimize. Games to include: **to be decided by Omar** (see Open Questions).           |
+| ID       | App            | Requirement                                                                                                                                                 |
+| -------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| FR-AP-ID | Identity.exe   | Shows the cybersecurity and cloud profile, academic direction and approved interests from typed content modules.                                            |
+| FR-AP-PR | Projects.exe   | List and detail view from `content/projects.ts` with title, summary, technologies, repository links, status and supplied scope. Empty state if no projects. |
+| FR-AP-ED | Education.exe  | Timeline from `content/education.ts`; distinguishes completed and ongoing records.                                                                          |
+| FR-AP-SK | Skills.exe     | Skills grouped by category from `content/skills.ts`. No proficiency visuals unless supplied (CR-3).                                                         |
+| FR-AP-EX | Experience.exe | Verified professional experience from `content/experience.ts`; show a clear empty state if no verified records are available.                               |
+| FR-AP-TM | Terminal.exe   | Simulated terminal per FR-TM below.                                                                                                                         |
+| FR-AP-CA | Career.exe     | Cybersecurity and cloud internship objectives from typed content; objectives are not employment history.                                                    |
+| FR-AP-CT | Contact.exe    | Approved email, telephone, LinkedIn and GitHub links from `content/contact.ts`. No form. Links validated by the URL policy.                                 |
 
 ### 4.5 Terminal (FR-TM)
 
@@ -95,6 +96,9 @@ Content-driven apps render from `src/content/`. Field lists below are the contra
 | FR-TM-08 | On mobile, the terminal works with the on-screen keyboard and offers tappable command suggestions.              |
 | FR-TM-09 | Screen-reader users get output announced via an appropriate live region, without re-reading the whole history.  |
 
+Supported portfolio commands: `help`, `whoami`, `about`, `projects`, `projects --all`,
+`education`, `skills`, `experience`, `career`, `contact`, `neofetch`, and `clear`.
+
 ### 4.6 Settings
 
 | ID       | Requirement                                                                                   |
@@ -109,14 +113,14 @@ Content-driven apps render from `src/content/`. Field lists below are the contra
 
 Targets are verified on a production build with Lighthouse (mobile profile) and the bundle analyzer. They are goals to measure against, not guarantees.
 
-| ID          | Target                                                                                         |
-| ----------- | ---------------------------------------------------------------------------------------------- |
-| NFR-PERF-01 | Initial JS (gzip) for shell + registry: **≤ 150 KB**. Each app chunk is loaded only on demand. |
-| NFR-PERF-02 | Lighthouse Performance ≥ 90 mobile, ≥ 95 desktop.                                              |
-| NFR-PERF-03 | LCP ≤ 2.5 s, CLS ≤ 0.1, INP ≤ 200 ms on a mid-range mobile profile.                            |
-| NFR-PERF-04 | Dragging and resizing stay smooth (no store writes per pointer move).                          |
-| NFR-PERF-05 | Each arcade game is a separate chunk, not fetched until launched.                              |
-| NFR-PERF-06 | Fonts self-hosted and subsetted; no third-party requests at runtime.                           |
+| ID          | Target                                                                                                         |
+| ----------- | -------------------------------------------------------------------------------------------------------------- |
+| NFR-PERF-01 | Initial JS (gzip) for shell + registry: **≤ 150 KB**. Each app chunk is loaded only on demand.                 |
+| NFR-PERF-02 | Lighthouse Performance ≥ 90 mobile, ≥ 95 desktop.                                                              |
+| NFR-PERF-03 | LCP ≤ 2.5 s, CLS ≤ 0.1, INP ≤ 200 ms on a mid-range mobile profile.                                            |
+| NFR-PERF-04 | Dragging and resizing stay smooth (no store writes per pointer move).                                          |
+| NFR-PERF-05 | Future interactive lab modules are loaded only when launched; the current Labs app is an explicit empty state. |
+| NFR-PERF-06 | Fonts self-hosted and subsetted; no third-party requests at runtime.                                           |
 
 ### 5.2 Accessibility (NFR-A11Y)
 
@@ -167,7 +171,7 @@ Target: **WCAG 2.2 AA**.
 
 ### 5.6 Cost
 
-**NFR-COST-01** Operates on free tiers only (Vercel free, GitHub Actions free). No paid services in v1.
+**NFR-COST-01** Operates on free tiers only (GitHub Pages and GitHub Actions for this public repository). No paid services in v1.
 
 ## 6. Acceptance criteria by phase
 
@@ -182,9 +186,9 @@ Each phase in DEVELOPMENT_ROADMAP.md has an exit checklist. A phase is complete 
 
 | #    | Question                                                                                                  | Needed by |
 | ---- | --------------------------------------------------------------------------------------------------------- | --------- |
-| OQ-1 | Which arcade games should be included (and which first)?                                                  | Phase 7   |
-| OQ-2 | Final LinkedIn, GitHub URLs, public email address to expose, and CV file (PDF) with its language(s).      | Phase 5   |
-| OQ-3 | Content for Identity, Projects, Education, Skills (see CONTENT_GUIDE).                                    | Phase 5   |
+| OQ-1 | Which lab modules, if any, should be added after content and scope are supplied?                          | Phase 7   |
+| OQ-2 | Confirm the listed English, French and Italian B1 language levels before final publication.               | Phase 5   |
+| OQ-3 | Confirm the EUKLYDIA role, responsibilities and dates before publishing experience details.               | Phase 5   |
 | OQ-4 | Is the site English only, or EN/FR? (affects content types; CV exists in both languages.)                 | Phase 0   |
 | OQ-5 | Error/destructive state color: the palette has no red. Proposal is amber plus icon plus text. Acceptable? | Phase 1   |
 | OQ-6 | Final hex values for the palette (provisional values in DESIGN_SYSTEM).                                   | Phase 1   |
